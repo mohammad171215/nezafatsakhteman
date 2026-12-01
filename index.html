@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت ساختمان ستاره</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Tahoma,Arial,sans-serif}
+header{background:#123b68;color:white;padding:22px;text-align:center}
+header h2{margin:0 0 8px}
+nav{display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:white;justify-content:center}
+button{border:0;border-radius:8px;padding:11px 15px;background:#1769aa;color:white;font-size:14px;cursor:pointer}
+nav button{background:#e5edf5;color:#123b68}
+nav button.active{background:#1769aa;color:white}
+main{max-width:900px;margin:auto;padding:15px}
+section{display:none;background:white;padding:17px;border-radius:12px;margin-bottom:15px}
+section.active{display:block}
+h3{margin-top:0;color:#164879}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;margin:6px 0 12px;font-family:inherit}
+label{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eaf3fc;padding:15px;border-radius:10px}
+.stat strong{display:block;font-size:18px;margin-top:8px;color:#15558c}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th,td{padding:10px 6px;border-bottom:1px solid #e2e8f0;text-align:center}
+th{background:#eaf3fc}
+.tablewrap{overflow-x:auto}
+.small{font-size:12px;color:#64748b}
+@media(max-width:500px){button{font-size:12px;padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<h2>ساختمان ستاره</h2>
+مدیریت شارژ و هزینه‌های ساختمان
+</header>
+<nav>
+<button class="active" onclick="showTab('home',this)">داشبورد</button>
+<button onclick="showTab('units',this)">واحدها</button>
+<button onclick="showTab('payments',this)">پرداخت شارژ</button>
+<button onclick="showTab('expenses',this)">هزینه‌ها</button>
+<button onclick="showTab('reports',this)">گزارش‌ها</button>
+</nav>
+<main>
+<section id="home" class="active">
+<h3>داشبورد ساختمان</h3>
+<div class="stats">
+<div class="stat">تعداد واحدها<strong>۱۶</strong></div>
+<div class="stat">موجودی صندوق<strong id="fund">۰</strong></div>
+<div class="stat">مجموع پرداختی<strong id="paid">۰</strong></div>
+<div class="stat">مجموع هزینه‌ها<strong id="spent">۰</strong></div>
+</div>
+<p class="small">مبالغ به تومان هستند.</p>
+</section>
+
+<section id="units">
+<h3>مدیریت واحدها</h3>
+<label>شماره واحد</label>
+<select id="unitNo"></select>
+<label>نام مالک</label>
+<input id="owner" placeholder="نام مالک">
+<label>نام مستأجر یا ساکن</label>
+<input id="tenant" placeholder="نام ساکن">
+<label>شارژ ماهانه (تومان)</label>
+<input id="charge" type="number" placeholder="مبلغ شارژ">
+<button onclick="saveUnit()">ذخیره مشخصات واحد</button>
+<div class="tablewrap"><table>
+<thead><tr><th>واحد</th><th>مالک</th><th>ساکن</th><th>شارژ</th></tr></thead>
+<tbody id="unitTable"></tbody>
+</table></div>
+</section>
+
+<section id="payments">
+<h3>ثبت پرداخت شارژ</h3>
+<label>شماره واحد</label>
+<select id="payUnit"></select>
+<label>مبلغ پرداختی</label>
+<input id="payAmount" type="number" placeholder="مبلغ به تومان">
+<label>تاریخ پرداخت</label>
+<input id="payDate" type="date">
+<label>ماه شارژ</label>
+<input id="payMonth" placeholder="مثلاً آذر ۱۴۰۵">
+<button onclick="addPayment()">ثبت پرداخت</button>
+<div class="tablewrap"><table>
+<thead><tr><th>واحد</th><th>مبلغ</th><th>تاریخ</th><th>ماه</th></tr></thead>
+<tbody id="paymentTable"></tbody>
+</table></div>
+</section>
+
+<section id="expenses">
+<h3>ثبت هزینه‌های ساختمان</h3>
+<label>نوع هزینه</label>
+<select id="expenseType">
+<option>آسانسور</option>
+<option>نظافت</option>
+<option>آب</option>
+<option>برق مشاعات</option>
+<option>گاز</option>
+<option>تعمیرات ساختمان</option>
+<option>تأسیسات و لوازم</option>
+<option>متفرقه</option>
+</select>
+<label>مبلغ هزینه</label>
+<input id="expenseAmount" type="number" placeholder="مبلغ به تومان">
+<label>تاریخ</label>
+<input id="expenseDate" type="date">
+<label>توضیحات</label>
+<input id="expenseNote" placeholder="توضیحات هزینه">
+<button onclick="addExpense()">ثبت هزینه</button>
+<div class="tablewrap"><table>
+<thead><tr><th>نوع</th><th>مبلغ</th><th>تاریخ</th><th>توضیحات</th></tr></thead>
+<tbody id="expenseTable"></tbody>
+</table></div>
+</section>
+
+<section id="reports">
+<h3>گزارش وضعیت واحدها</h3>
+<button onclick="exportCSV()">خروجی اکسل CSV</button>
+<div class="tablewrap"><table>
+<thead><tr><th>واحد</th><th>نام ساکن</th><th>شارژ</th><th>پرداختی</th><th>بدهی</th><th>وضعیت</th></tr></thead>
+<tbody id="reportTable"></tbody>
+</table></div>
+</section>
+</main>
+
+<script>
+const names={
+2:"آقای رضایی",
+7:"خانم طهماسبی",
+11:"آقای حمزه‌ای",
+13:"خانم فخری مقدم"
+};
+
+let units=JSON.parse(localStorage.getItem("star_units")||"null");
+let payments=JSON.parse(localStorage.getItem("star_payments")||"[]");
+let expenses=JSON.parse(localStorage.getItem("star_expenses")||"[]");
+
+if(!units){
+units=Array.from({length:16},(_,i)=>({
+no:i+1,owner:"",tenant:names[i+1]||"",charge:1000000
+}));
+}
+
+function saveAll(){
+localStorage.setItem("star_units",JSON.stringify(units));
+localStorage.setItem("star_payments",JSON.stringify(payments));
+localStorage.setItem("star_expenses",JSON.stringify(expenses));
+}
+
+function money(n){
+return Number(n||0).toLocaleString("en-US")+" تومان";
+}
+
+function fillSelects(){
+["unitNo","payUnit"].forEach(id=>{
+document.getElementById(id).innerHTML=units.map(u=>
+`<option value="${u.no}">واحد ${u.no}</option>`).join("");
+});
+}
+
+function showTab(id,btn){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+
+function saveUnit(){
+let no=+document.getElementById("unitNo").value;
+let u=units.find(x=>x.no===no);
+u.owner=document.getElementById("owner").value;
+u.tenant=document.getElementById("tenant").value;
+u.charge=+document.getElementById("charge").value||0;
+saveAll();render();
+alert("مشخصات واحد ذخیره شد");
+}
+
+function addPayment(){
+let amount=+document.getElementById("payAmount").value;
+if(amount<=0)return alert("مبلغ پرداخت را وارد کن");
+payments.push({
+unit:+document.getElementById("payUnit").value,
+amount,
+date:document.getElementById("payDate").value,
+month:document.getElementById("payMonth").value
+});
+saveAll();render();
+document.getElementById("payAmount").value="";
+alert("پرداخت ثبت شد");
+}
+
+function addExpense(){
+let amount=+document.getElementById("expenseAmount").value;
+if(amount<=0)return alert("مبلغ هزینه را وارد کن");
+expenses.push({
+type:document.getElementById("expenseType").value,
+amount,
+date:document.getElementById("expenseDate").value,
+note:document.getElementById("expenseNote").value
+});
+saveAll();render();
+document.getElementById("expenseAmount").value="";
+document.getElementById("expenseNote").value="";
+alert("هزینه ثبت شد");
+}
+
+function render(){
+fillSelects();
+
+document.getElementById("unitTable").innerHTML=units.map(u=>
+`<tr><td>${u.no}</td><td>${u.owner||"—"}</td><td>${u.tenant||"—"}</td><td>${money(u.charge)}</td></tr>`
+).join("");
+
+document.getElementById("paymentTable").innerHTML=payments.map(p=>
+`<tr><td>${p.unit}</td><td>${money(p.amount)}</td><td>${p.date||"—"}</td><td>${p.month||"—"}</td></tr>`
+).join("");
+
+document.getElementById("expenseTable").innerHTML=expenses.map(e=>
+`<tr><td>${e.type}</td><td>${money(e.amount)}</td><td>${e.date||"—"}</td><td>${e.note||"—"}</td></tr>`
+).join("");
+
+let totalPaid=payments.reduce((s,p)=>s+p.amount,0);
+let totalSpent=expenses.reduce((s,e)=>s+e.amount,0);
+
+document.getElementById("paid").textContent=money(totalPaid);
+document.getElementById("spent").textContent=money(totalSpent);
+document.getElementById("fund").textContent=money(totalPaid-totalSpent);
+
+document.getElementById("reportTable").innerHTML=units.map(u=>{
+let paid=payments.filter(p=>p.unit===u.no).reduce((s,p)=>s+p.amount,0);
+let debt=Math.max(0,u.charge-paid);
+return `<tr>
+<td>${u.no}</td>
+<td>${u.tenant||u.owner||"—"}</td>
+<td>${money(u.charge)}</td>
+<td>${money(paid)}</td>
+<td>${money(debt)}</td>
+<td>${debt===0?"پرداخت شده":"بدهکار"}</td>
+</tr>`;
+}).join("");
+}
+
+function exportCSV(){
+let rows=[["واحد","نام ساکن","شارژ ماهانه","پرداختی","مانده بدهی","وضعیت"]];
+units.forEach(u=>{
+let paid=payments.filter(p=>p.unit===u.no).reduce((s,p)=>s+p.amount,0);
+let debt=Math.max(0,u.charge-paid);
+rows.push([u.no,u.tenant||u.owner,u.charge,paid,debt,debt===0?"پرداخت شده":"بدهکار"]);
+});
+let csv="\uFEFF"+rows.map(r=>r.join(",")).join("\n");
+let a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.download="گزارش-ساختمان-ستاره.csv";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+render();
+</script>
+</body>
+</html>
