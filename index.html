@@ -2,148 +2,147 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#174a78">
-<title>مدیریت ساختمان ستاره</title>
+<title>مدیریت ساختمان</title>
 <style>
 :root{font-family:Tahoma,Arial,sans-serif;color:#1e293b;background:#f1f5f9}
 *{box-sizing:border-box}
-body{margin:0}
-header{background:#174a78;color:#fff;text-align:center;padding:22px 14px}
+body{margin:0;background:var(--page-bg,#f1f5f9)}
+header{background:#174a78;color:white;text-align:center;padding:20px}
 header h1{font-size:23px;margin:0 0 8px}
-header p{margin:0;font-size:13px;color:#dbeafe}
-nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;background:#fff;padding:12px;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0000000d}
-button{border:0;border-radius:9px;padding:11px 15px;background:#1769aa;color:#fff;font:inherit;cursor:pointer}
-button.active{background:#1769aa;color:white}
+header p{margin:0;font-size:13px}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;background:white;padding:11px;position:sticky;top:0;z-index:2}
+button{border:0;border-radius:9px;padding:10px 13px;background:#1769aa;color:white;font:inherit;cursor:pointer}
+button.active{background:#174a78}
+button.danger{background:#c0392b}
+button.edit{background:#16834c}
+button.small{padding:7px;font-size:12px;margin:2px}
 main{max-width:950px;margin:18px auto;padding:0 13px 35px}
-.panel{display:none;background:white;border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 2px 12px #0f172a0b}
+.panel{display:none;background:white;border-radius:14px;padding:16px;margin-bottom:14px}
 .panel.active{display:block}
 h2{font-size:18px;color:#174a78;margin:0 0 15px}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
+button.full{width:100%;margin-top:14px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:#edf5fc;border-radius:11px;padding:14px}
 .stat span{font-size:12px;color:#526579}
-.stat strong{display:block;margin-top:8px;font-size:17px;color:#174a78;overflow-wrap:anywhere}
-label{display:block;font-size:13px;margin:12px 0 5px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:#1e293b}
-button.full{width:100%;margin-top:14px}
+.stat strong{display:block;margin-top:8px;font-size:17px;color:#174a78}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:470px;margin-top:12px;font-size:13px}
-th,td{padding:11px 8px;text-align:center;border-bottom:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;min-width:500px;margin-top:12px;font-size:13px}
+th,td{padding:10px 7px;text-align:center;border-bottom:1px solid #e2e8f0}
 th{background:#edf5fc;color:#174a78}
-td input[type=checkbox]{width:19px;height:19px;accent-color:#15945b;cursor:pointer}
+td input[type=checkbox]{width:19px;height:19px}
 .paid{color:#16834c;font-weight:bold}
 .debt{color:#c0392b;font-weight:bold}
-.muted{color:#64748b;font-size:12px}
+.muted{color:#64748b;font-size:12px;line-height:1.9}
 .summaryline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e2e8f0}
-.empty{text-align:center;color:#64748b;padding:15px;font-size:13px}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.empty{text-align:center;color:#64748b;padding:15px}
+.auth-screen{max-width:460px;margin:35px auto;padding:18px}
+.auth-card{background:white;border-radius:15px;padding:22px}
+.auth-card h1{text-align:center;color:#174a78}
+.hidden{display:none!important}
+.color-row{display:flex;align-items:center;gap:12px}
+.color-row input{width:65px;height:48px;padding:3px}
 </style>
 </head>
 <body>
 
+<div id="authScreen" class="auth-screen">
+<div class="auth-card">
+<h1 id="authTitle">ثبت‌نام ساختمان</h1>
+<p class="muted" id="authDescription">اطلاعات حساب و ساختمان را وارد کنید.</p>
+<div id="registerForm">
+<label>نام کاربری</label><input id="regUser" autocomplete="username">
+<label>رمز عبور</label><input id="regPass" type="password">
+<label>تکرار رمز عبور</label><input id="regPass2" type="password">
+<label>نام ساختمان</label><input id="regBuilding" value="ساختمان ستاره">
+<label>تعداد طبقات ساختمان</label><input id="regFloors" type="number" min="1">
+<label>تعداد واحدهای ساختمان</label><input id="regUnits" type="number" min="1">
+<button class="full" id="registerBtn">ثبت‌نام و ورود</button>
+</div>
+<div id="loginForm" class="hidden">
+<label>نام کاربری</label><input id="loginUser" autocomplete="username">
+<label>رمز عبور</label><input id="loginPass" type="password" autocomplete="current-password">
+<button class="full" id="loginBtn">ورود به برنامه</button>
+</div>
+<p class="muted">اطلاعات این نسخه در همین مرورگر ذخیره می‌شوند.</p>
+</div>
+</div>
+
+<div id="app" class="hidden">
 <header>
-<h1>ساختمان ستاره</h1>
+<h1 id="buildingTitle">ساختمان ستاره</h1>
 <p>سامانه مدیریت شارژ، پرداخت‌ها و هزینه‌های ساختمان</p>
 </header>
-
 <nav>
 <button class="active" data-tab="home">داشبورد</button>
 <button data-tab="units">واحدها</button>
 <button data-tab="payments">پرداخت شارژ</button>
 <button data-tab="expenses">هزینه‌ها</button>
 <button data-tab="reports">گزارش‌ها</button>
+<button data-tab="settings">تنظیمات</button>
+<button id="logoutBtn" class="danger">خروج</button>
 </nav>
-
 <main>
 
 <section id="home" class="panel active">
 <h2>داشبورد ساختمان</h2>
 <div class="stats">
-<div class="stat"><span>تعداد واحدها</span><strong>۱۶</strong></div>
+<div class="stat"><span>تعداد واحدها</span><strong id="unitCount">۰</strong></div>
+<div class="stat"><span>تعداد طبقات</span><strong id="floorCount">۰</strong></div>
 <div class="stat"><span>پرداخت‌شده</span><strong id="paidCount">۰</strong></div>
 <div class="stat"><span>بدهکار</span><strong id="debtCount">۰</strong></div>
 <div class="stat"><span>موجودی صندوق</span><strong id="fund">۰ تومان</strong></div>
 </div>
-<div style="margin-top:16px" class="summaryline">
-<span>مجموع پرداختی‌ها</span><strong id="paidTotal">۰ تومان</strong>
-</div>
-<div class="summaryline">
-<span>مجموع هزینه‌ها</span><strong id="spentTotal">۰ تومان</strong>
-</div>
-<p class="muted">تمام مبالغ به تومان هستند. اطلاعات در همین مرورگر ذخیره می‌شوند.</p>
+<div class="summaryline"><span>مجموع پرداختی‌ها</span><strong id="paidTotal">۰ تومان</strong></div>
+<div class="summaryline"><span>مجموع هزینه‌ها</span><strong id="spentTotal">۰ تومان</strong></div>
+<p class="muted">تاریخ‌ها شمسی هستند. مبالغ به تومان هستند.</p>
 </section>
 
 <section id="units" class="panel">
-<h2>وضعیت ۱۶ واحد</h2>
-<p class="muted">برای هر واحد، وضعیت پرداخت‌شده و بدهکار را جداگانه علامت بزنید.</p>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>شماره واحد</th>
-<th class="paid">پرداخت‌شده</th>
-<th class="debt">بدهکار</th>
-</tr>
-</thead>
+<h2>وضعیت واحدها</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>شماره واحد</th><th>پرداخت‌شده</th><th>بدهکار</th></tr></thead>
 <tbody id="unitRows"></tbody>
-</table>
-</div>
+</table></div>
 </section>
 
 <section id="payments" class="panel">
 <h2>ثبت پرداخت شارژ</h2>
-<label for="payUnit">شماره واحد</label>
-<select id="payUnit"></select>
-<label for="payAmount">مبلغ پرداختی (تومان)</label>
-<input id="payAmount" type="number" min="1" inputmode="numeric" placeholder="مبلغ را وارد کنید">
-<label for="payDate">تاریخ پرداخت</label>
-<input id="payDate" type="date">
-<label for="payMonth">ماه شارژ</label>
-<input id="payMonth" placeholder="مثلاً آذر ۱۴۰۵">
+<label>شماره واحد</label><select id="payUnit"></select>
+<label>مبلغ پرداختی (تومان)</label><input id="payAmount" type="number" min="1" inputmode="numeric">
+<label>تاریخ پرداخت (شمسی)</label>
+<input id="payDate" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۰">
+<label>ماه شارژ</label><input id="payMonth" placeholder="مثلاً آذر ۱۴۰۵">
+<p class="muted">تاریخ را به شکل سال/ماه/روز وارد کنید؛ مثال: ۱۴۰۵/۰۹/۱۰</p>
 <button class="full" id="addPayment">ثبت پرداخت</button>
-
 <h2 style="margin-top:24px">سوابق پرداخت</h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>واحد</th><th>مبلغ</th><th>تاریخ</th><th>ماه</th></tr>
-</thead>
+<div class="table-wrap"><table>
+<thead><tr><th>واحد</th><th>مبلغ</th><th>تاریخ شمسی</th><th>ماه</th><th>عملیات</th></tr></thead>
 <tbody id="paymentRows"></tbody>
-</table>
-</div>
+</table></div>
 </section>
 
 <section id="expenses" class="panel">
 <h2>ثبت هزینه‌های ساختمان</h2>
-<label for="expenseType">نوع هزینه</label>
+<label>نوع هزینه</label>
 <select id="expenseType">
-<option>آسانسور</option>
-<option>نظافت</option>
-<option>آب</option>
-<option>برق مشاعات</option>
-<option>گاز</option>
-<option>تعمیرات ساختمان</option>
-<option>تأسیسات و لوازم</option>
-<option>متفرقه</option>
+<option>آسانسور</option><option>نظافت</option><option>آب</option>
+<option>برق مشاعات</option><option>گاز</option><option>تعمیرات ساختمان</option>
+<option>تأسیسات و لوازم</option><option>متفرقه</option>
 </select>
-<label for="expenseAmount">مبلغ هزینه (تومان)</label>
-<input id="expenseAmount" type="number" min="1" inputmode="numeric" placeholder="مبلغ را وارد کنید">
-<label for="expenseDate">تاریخ</label>
-<input id="expenseDate" type="date">
-<label for="expenseNote">توضیحات</label>
-<input id="expenseNote" placeholder="شرح هزینه">
+<label>مبلغ هزینه (تومان)</label><input id="expenseAmount" type="number" min="1" inputmode="numeric">
+<label>تاریخ هزینه (شمسی)</label>
+<input id="expenseDate" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۰">
+<label>توضیحات</label><input id="expenseNote" placeholder="شرح هزینه">
 <button class="full" id="addExpense">ثبت هزینه</button>
-
 <h2 style="margin-top:24px">سوابق هزینه‌ها</h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>نوع</th><th>مبلغ</th><th>تاریخ</th><th>توضیحات</th></tr>
-</thead>
+<div class="table-wrap"><table>
+<thead><tr><th>نوع</th><th>مبلغ</th><th>تاریخ شمسی</th><th>توضیحات</th><th>عملیات</th></tr></thead>
 <tbody id="expenseRows"></tbody>
-</table>
-</div>
+</table></div>
 </section>
 
 <section id="reports" class="panel">
@@ -151,253 +150,328 @@ td input[type=checkbox]{width:19px;height:19px;accent-color:#15945b;cursor:point
 <div class="summaryline"><span>تعداد پرداخت‌شده</span><strong id="reportPaid">۰</strong></div>
 <div class="summaryline"><span>تعداد بدهکار</span><strong id="reportDebt">۰</strong></div>
 <div class="summaryline"><span>مجموع پرداختی</span><strong id="reportTotal">۰ تومان</strong></div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>واحد</th><th>مجموع پرداختی</th><th>وضعیت</th></tr>
-</thead>
+<div class="table-wrap"><table>
+<thead><tr><th>واحد</th><th>مجموع پرداختی</th><th>وضعیت</th></tr></thead>
 <tbody id="reportRows"></tbody>
-</table>
-</div>
+</table></div>
 <button class="full" id="exportCsv">دریافت گزارش اکسل (CSV)</button>
 </section>
 
+<section id="settings" class="panel">
+<h2>تنظیمات ساختمان</h2>
+<label>نام ساختمان</label><input id="settingBuilding">
+<label>تعداد طبقات</label><input id="settingFloors" type="number" min="1">
+<label>تعداد واحدها</label><input id="settingUnits" type="number" min="1">
+<label>رنگ پس‌زمینه</label>
+<div class="color-row"><input id="settingColor" type="color" value="#f1f5f9"><span class="muted">هر رنگ دلخواه</span></div>
+<button class="full" id="saveSettings">ذخیره تنظیمات</button>
+<button class="full danger" id="resetSettings">بازگرداندن نام و رنگ اولیه</button>
+</section>
+
 </main>
+</div>
 
 <script>
 const KEY='star_building_app_v2';
+const SETTINGS_KEY='star_building_settings_v1';
+const AUTH_KEY='star_building_auth_v1';
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('en-US')+' تومان';
 
 const blank=()=>({
- units:Array.from({length:16},(_,i)=>({
-  no:i+1,
-  paid:false,
-  debt:false
- })),
- payments:[],
- expenses:[]
+ units:Array.from({length:16},(_,i)=>({no:i+1,paid:false,debt:false})),
+ payments:[],expenses:[]
 });
 
 let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){data=blank()}
+if(!Array.isArray(data.units))data.units=blank().units;
+if(!Array.isArray(data.payments))data.payments=[];
+if(!Array.isArray(data.expenses))data.expenses=[];
 
+let settings;
 try{
- data=JSON.parse(localStorage.getItem(KEY))||blank();
+ settings=JSON.parse(localStorage.getItem(SETTINGS_KEY))||{
+ buildingName:'ساختمان ستاره',floors:1,unitCount:16,color:'#f1f5f9'
+ };
 }catch(e){
- data=blank();
+ settings={buildingName:'ساختمان ستاره',floors:1,unitCount:16,color:'#f1f5f9'};
 }
 
-if(!Array.isArray(data.units)||data.units.length!==16)
- data.units=blank().units;
+/* تبدیل ارقام فارسی و عربی به انگلیسی برای اعتبارسنجی */
+function latinDigits(value){
+ return String(value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+ .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
 
-if(!Array.isArray(data.payments))
- data.payments=[];
+/* اعتبارسنجی قالب تاریخ شمسی */
+function normalizeJalaliDate(value){
+ let s=latinDigits(value).trim().replace(/[-.]/g,'/');
+ const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+ if(!m)return null;
+ const year=Number(m[1]),month=Number(m[2]),day=Number(m[3]);
+ if(year<1200||year>1600||month<1||month>12)return null;
+ const maxDay=month<=6?31:month<=11?30:30;
+ if(day<1||day>maxDay)return null;
+ return year+'/'+String(month).padStart(2,'0')+'/'+String(day).padStart(2,'0');
+}
+function validDate(value){
+ return normalizeJalaliDate(value)!==null;
+}
+function dateInput(value){
+ if(!value)return '';
+ return normalizeJalaliDate(value)||String(value);
+}
 
-if(!Array.isArray(data.expenses))
- data.expenses=[];
-
-const $=id=>document.getElementById(id);
-
-const money=n=>
- Number(n||0).toLocaleString('en-US')+' تومان';
-
-function save(){
+function saveData(){
  localStorage.setItem(KEY,JSON.stringify(data));
  render();
 }
-
-function totalPaid(){
- return data.payments.reduce(
-  (s,p)=>s+Number(p.amount||0),0
- );
+function saveSettingsData(){
+ localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
 }
-
-function totalSpent(){
- return data.expenses.reduce(
-  (s,e)=>s+Number(e.amount||0),0
- );
+function resizeUnits(count){
+ const old=new Map(data.units.map(u=>[Number(u.no),u]));
+ data.units=Array.from({length:count},(_,i)=>old.get(i+1)||{
+  no:i+1,paid:false,debt:false
+ });
 }
-
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+function applySettings(){
+ document.documentElement.style.setProperty('--page-bg',settings.color||'#f1f5f9');
+ $('buildingTitle').textContent=settings.buildingName||'مدیریت ساختمان';
+ document.title='مدیریت '+(settings.buildingName||'ساختمان');
+ $('unitCount').textContent=settings.unitCount;
+ $('floorCount').textContent=settings.floors;
+}
+function totalPaid(){return data.payments.reduce((s,p)=>s+Number(p.amount||0),0)}
+function totalSpent(){return data.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
 function render(){
-
+ applySettings();
  $('unitRows').innerHTML=data.units.map(u=>
-  '<tr>'+
-  '<td>'+u.no+'</td>'+
-  '<td><input aria-label="پرداخت‌شده واحد '+u.no+
-  '" type="checkbox" '+(u.paid?'checked':'')+
-  ' data-no="'+u.no+'" data-key="paid"></td>'+
-  '<td><input aria-label="بدهکار واحد '+u.no+
-  '" type="checkbox" '+(u.debt?'checked':'')+
-  ' data-no="'+u.no+'" data-key="debt"></td>'+
-  '</tr>'
+ '<tr><td>'+u.no+'</td>'+
+ '<td><input type="checkbox" '+(u.paid?'checked':'')+
+ ' data-no="'+u.no+'" data-key="paid"></td>'+
+ '<td><input type="checkbox" '+(u.debt?'checked':'')+
+ ' data-no="'+u.no+'" data-key="debt"></td></tr>'
  ).join('');
 
  $('payUnit').innerHTML=data.units.map(u=>
-  '<option value="'+u.no+'">واحد '+u.no+'</option>'
+ '<option value="'+u.no+'">واحد '+u.no+'</option>'
  ).join('');
 
  $('paymentRows').innerHTML=data.payments.length?
-  data.payments.map(p=>
-   '<tr><td>'+p.unit+'</td>'+
-   '<td>'+money(p.amount)+'</td>'+
-   '<td>'+escapeHtml(p.date||'—')+'</td>'+
-   '<td>'+escapeHtml(p.month||'—')+'</td></tr>'
-  ).join(''):
-  '<tr><td colspan="4" class="empty">هنوز پرداختی ثبت نشده است.</td></tr>';
+ data.payments.map((p,i)=>
+ '<tr><td>'+esc(p.unit)+'</td><td>'+money(p.amount)+'</td>'+
+ '<td>'+esc(p.date||'—')+'</td><td>'+esc(p.month||'—')+'</td>'+
+ '<td><button class="small edit" onclick="editPayment('+i+')">ویرایش</button>'+
+ '<button class="small danger" onclick="deletePayment('+i+')">حذف</button></td></tr>'
+ ).join(''):
+ '<tr><td colspan="5" class="empty">هنوز پرداختی ثبت نشده است.</td></tr>';
 
  $('expenseRows').innerHTML=data.expenses.length?
-  data.expenses.map(e=>
-   '<tr><td>'+escapeHtml(e.type)+'</td>'+
-   '<td>'+money(e.amount)+'</td>'+
-   '<td>'+escapeHtml(e.date||'—')+'</td>'+
-   '<td>'+escapeHtml(e.note||'—')+'</td></tr>'
-  ).join(''):
-  '<tr><td colspan="4" class="empty">هنوز هزینه‌ای ثبت نشده است.</td></tr>';
+ data.expenses.map((e,i)=>
+ '<tr><td>'+esc(e.type)+'</td><td>'+money(e.amount)+'</td>'+
+ '<td>'+esc(e.date||'—')+'</td><td>'+esc(e.note||'—')+'</td>'+
+ '<td><button class="small edit" onclick="editExpense('+i+')">ویرایش</button>'+
+ '<button class="small danger" onclick="deleteExpense('+i+')">حذف</button></td></tr>'
+ ).join(''):
+ '<tr><td colspan="5" class="empty">هنوز هزینه‌ای ثبت نشده است.</td></tr>';
 
  const paid=data.units.filter(u=>u.paid).length;
  const debt=data.units.filter(u=>u.debt).length;
-
  $('paidCount').textContent=paid;
  $('debtCount').textContent=debt;
  $('reportPaid').textContent=paid;
  $('reportDebt').textContent=debt;
-
  $('paidTotal').textContent=money(totalPaid());
  $('spentTotal').textContent=money(totalSpent());
  $('fund').textContent=money(totalPaid()-totalSpent());
  $('reportTotal').textContent=money(totalPaid());
 
  $('reportRows').innerHTML=data.units.map(u=>{
-  const amount=data.payments
-   .filter(p=>p.unit===u.no)
-   .reduce((s,p)=>s+Number(p.amount||0),0);
-
-  let status=u.paid?'پرداخت‌شده':
-   u.debt?'بدهکار':'ثبت نشده';
-
-  return '<tr>'+
-   '<td>'+u.no+'</td>'+
-   '<td>'+money(amount)+'</td>'+
-   '<td class="'+(u.paid?'paid':u.debt?'debt':'')+'">'+
-   status+'</td></tr>';
+  const amount=data.payments.filter(p=>Number(p.unit)===Number(u.no))
+  .reduce((s,p)=>s+Number(p.amount||0),0);
+  const status=u.paid?'پرداخت‌شده':u.debt?'بدهکار':'ثبت نشده';
+  return '<tr><td>'+u.no+'</td><td>'+money(amount)+'</td>'+
+  '<td class="'+(u.paid?'paid':u.debt?'debt':'')+'">'+status+'</td></tr>';
  }).join('');
 }
 
-document.querySelectorAll('nav button').forEach(b=>{
+function editPayment(i){
+ const p=data.payments[i];if(!p)return;
+ const unit=prompt('شماره واحد:',p.unit);if(unit===null)return;
+ const amount=prompt('مبلغ پرداختی:',p.amount);if(amount===null)return;
+ const date=prompt('تاریخ شمسی (مثلاً ۱۴۰۵/۰۹/۱۰):',p.date||'');if(date===null)return;
+ const month=prompt('ماه شارژ:',p.month||'');if(month===null)return;
+ const d=normalizeJalaliDate(date);
+ if(!Number.isInteger(Number(unit))||Number(unit)<1||
+ Number(unit)>settings.unitCount||!Number(amount)||Number(amount)<1||!d){
+  alert('اطلاعات واردشده معتبر نیست. تاریخ را شمسی و به شکل ۱۴۰۵/۰۹/۱۰ وارد کنید.');
+  return;
+ }
+ data.payments[i]={unit:Number(unit),amount:Number(amount),date:d,month};
+ saveData();
+}
+function deletePayment(i){
+ if(confirm('این پرداخت حذف شود؟')){data.payments.splice(i,1);saveData()}
+}
+function editExpense(i){
+ const e=data.expenses[i];if(!e)return;
+ const type=prompt('نوع هزینه:',e.type||'');if(type===null)return;
+ const amount=prompt('مبلغ هزینه:',e.amount);if(amount===null)return;
+ const date=prompt('تاریخ شمسی (مثلاً ۱۴۰۵/۰۹/۱۰):',e.date||'');if(date===null)return;
+ const note=prompt('توضیحات:',e.note||'');if(note===null)return;
+ const d=normalizeJalaliDate(date);
+ if(!Number(amount)||Number(amount)<1||!d){
+  alert('مبلغ یا تاریخ شمسی معتبر نیست.');return;
+ }
+ data.expenses[i]={type,amount:Number(amount),date:d,note};
+ saveData();
+}
+function deleteExpense(i){
+ if(confirm('این هزینه حذف شود؟')){data.expenses.splice(i,1);saveData()}
+}
+
+function showApp(){
+ $('authScreen').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ resizeUnits(Number(settings.unitCount)||16);
+ saveData();
+ $('settingBuilding').value=settings.buildingName||'';
+ $('settingFloors').value=settings.floors||1;
+ $('settingUnits').value=settings.unitCount||16;
+ $('settingColor').value=settings.color||'#f1f5f9';
+ render();
+}
+function showLoginOrRegister(){
+ if(localStorage.getItem(AUTH_KEY)){
+  $('authTitle').textContent='ورود به برنامه';
+  $('authDescription').textContent='نام کاربری و رمز عبور را وارد کنید.';
+  $('registerForm').classList.add('hidden');
+  $('loginForm').classList.remove('hidden');
+ }else{
+  $('authTitle').textContent='ثبت‌نام ساختمان';
+  $('registerForm').classList.remove('hidden');
+  $('loginForm').classList.add('hidden');
+ }
+}
+
+$('registerBtn').addEventListener('click',()=>{
+ const username=$('regUser').value.trim(),pass=$('regPass').value;
+ const pass2=$('regPass2').value,building=$('regBuilding').value.trim();
+ const floors=Number($('regFloors').value),units=Number($('regUnits').value);
+ if(!username||!pass||!building||!floors||!units){
+  alert('همه اطلاعات را وارد کنید.');return;
+ }
+ if(pass.length<4||pass!==pass2){
+  alert('رمز باید حداقل ۴ حرف باشد و تکرار آن یکسان باشد.');return;
+ }
+ if(!Number.isInteger(floors)||floors<1||!Number.isInteger(units)||units<1||units>1000){
+  alert('تعداد طبقات یا واحدها معتبر نیست.');return;
+ }
+ localStorage.setItem(AUTH_KEY,JSON.stringify({username,password:pass}));
+ settings={buildingName:building,floors,unitCount:units,color:'#f1f5f9'};
+ saveSettingsData();resizeUnits(units);saveData();showApp();
+});
+
+$('loginBtn').addEventListener('click',()=>{
+ let auth;
+ try{auth=JSON.parse(localStorage.getItem(AUTH_KEY))}catch(e){}
+ if(auth&&$('loginUser').value.trim()===auth.username&&$('loginPass').value===auth.password){
+  showApp();
+ }else alert('نام کاربری یا رمز عبور اشتباه است.');
+});
+$('logoutBtn').addEventListener('click',()=>{
+ $('app').classList.add('hidden');
+ $('authScreen').classList.remove('hidden');
+ $('loginPass').value='';
+ showLoginOrRegister();
+});
+
+document.querySelectorAll('nav button[data-tab]').forEach(b=>{
  b.addEventListener('click',()=>{
-  document.querySelectorAll('nav button')
-   .forEach(x=>x.classList.remove('active'));
-
-  document.querySelectorAll('.panel')
-   .forEach(x=>x.classList.remove('active'));
-
-  b.classList.add('active');
-  $(b.dataset.tab).classList.add('active');
+  document.querySelectorAll('nav button[data-tab]').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');$(b.dataset.tab).classList.add('active');
  });
 });
 
 $('unitRows').addEventListener('change',e=>{
  if(e.target.matches('input[type=checkbox]')){
-  const u=data.units.find(
-   x=>x.no===Number(e.target.dataset.no)
-  );
-
-  if(u){
-   u[e.target.dataset.key]=e.target.checked;
-   save();
-  }
+  const u=data.units.find(x=>x.no===Number(e.target.dataset.no));
+  if(u){u[e.target.dataset.key]=e.target.checked;saveData()}
  }
 });
 
 $('addPayment').addEventListener('click',()=>{
  const amount=Number($('payAmount').value);
-
- if(!amount||amount<1){
-  alert('مبلغ پرداخت را وارد کنید');
-  return;
- }
-
+ const date=normalizeJalaliDate($('payDate').value);
+ if(!amount||amount<1){alert('مبلغ پرداخت را وارد کنید.');return}
+ if(!date){alert('تاریخ شمسی را به شکل ۱۴۰۵/۰۹/۱۰ وارد کنید.');return}
  data.payments.push({
-  unit:Number($('payUnit').value),
-  amount,
-  date:$('payDate').value,
+  unit:Number($('payUnit').value),amount,date,
   month:$('payMonth').value.trim()
  });
-
- $('payAmount').value='';
- $('payMonth').value='';
-
- save();
- alert('پرداخت ثبت شد');
+ $('payAmount').value='';$('payDate').value='';$('payMonth').value='';
+ saveData();alert('پرداخت ثبت شد.');
 });
 
 $('addExpense').addEventListener('click',()=>{
  const amount=Number($('expenseAmount').value);
-
- if(!amount||amount<1){
-  alert('مبلغ هزینه را وارد کنید');
-  return;
- }
-
+ const date=normalizeJalaliDate($('expenseDate').value);
+ if(!amount||amount<1){alert('مبلغ هزینه را وارد کنید.');return}
+ if(!date){alert('تاریخ شمسی را به شکل ۱۴۰۵/۰۹/۱۰ وارد کنید.');return}
  data.expenses.push({
-  type:$('expenseType').value,
-  amount,
-  date:$('expenseDate').value,
+  type:$('expenseType').value,amount,date,
   note:$('expenseNote').value.trim()
  });
+ $('expenseAmount').value='';$('expenseDate').value='';$('expenseNote').value='';
+ saveData();alert('هزینه ثبت شد.');
+});
 
- $('expenseAmount').value='';
- $('expenseNote').value='';
+$('saveSettings').addEventListener('click',()=>{
+ const building=$('settingBuilding').value.trim();
+ const floors=Number($('settingFloors').value);
+ const units=Number($('settingUnits').value);
+ if(!building||!Number.isInteger(floors)||floors<1||
+ !Number.isInteger(units)||units<1||units>1000){
+  alert('اطلاعات تنظیمات معتبر نیست.');return;
+ }
+ if(units<settings.unitCount&&!confirm('واحدهای خارج از محدوده از فهرست حذف می‌شوند. ادامه می‌دهید؟'))return;
+ settings.buildingName=building;settings.floors=floors;
+ settings.unitCount=units;settings.color=$('settingColor').value;
+ resizeUnits(units);saveSettingsData();saveData();alert('تنظیمات ذخیره شد.');
+});
 
- save();
- alert('هزینه ثبت شد');
+$('resetSettings').addEventListener('click',()=>{
+ if(!confirm('نام ساختمان و رنگ اولیه بازگردانده شود؟'))return;
+ settings.buildingName='ساختمان ستاره';settings.color='#f1f5f9';
+ saveSettingsData();
+ $('settingBuilding').value=settings.buildingName;
+ $('settingColor').value=settings.color;
+ render();
 });
 
 $('exportCsv').addEventListener('click',()=>{
- const rows=[
-  ['واحد','مجموع پرداختی','وضعیت']
- ];
-
+ const rows=[['واحد','مجموع پرداختی','وضعیت']];
  data.units.forEach(u=>{
-  const amount=data.payments
-   .filter(p=>p.unit===u.no)
-   .reduce((s,p)=>s+Number(p.amount||0),0);
-
-  rows.push([
-   u.no,
-   amount,
-   u.paid?'پرداخت‌شده':
-    u.debt?'بدهکار':'ثبت نشده'
-  ]);
+  const amount=data.payments.filter(p=>Number(p.unit)===Number(u.no))
+  .reduce((s,p)=>s+Number(p.amount||0),0);
+  rows.push([u.no,amount,u.paid?'پرداخت‌شده':u.debt?'بدهکار':'ثبت نشده']);
  });
-
- const csv='\uFEFF'+
-  rows.map(r=>r.join(',')).join('\n');
-
- const blob=new Blob([csv],{
-  type:'text/csv;charset=utf-8'
- });
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
-
- a.href=url;
- a.download='گزارش-ساختمان-ستاره.csv';
- a.click();
-
- URL.revokeObjectURL(url);
+ const csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='گزارش-ساختمان.csv';a.click();URL.revokeObjectURL(url);
 });
 
-render();
+showLoginOrRegister();
 </script>
 </body>
 </html>
-
